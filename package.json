@@ -35,6 +35,7 @@
     "postcss.config.cjs",
     "aplos.config.dist.js",
     "README.md",
+    "LICENSE",
     "CHANGELOG.md"
   ],
   "scripts": {
