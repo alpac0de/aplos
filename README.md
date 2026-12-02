@@ -23,6 +23,14 @@ npx aplos server
 npx aplos build
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## Documentation
 
 See the full documentation in the [`documentation/`](documentation/) directory, or browse it online at [aplos.alpacode.io](https://aplos.alpacode.io).
+
+## License
+
+[MIT](LICENSE)
