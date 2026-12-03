@@ -22,7 +22,7 @@ aplos server
 
 **Features:**
 
-- Hot module replacement (React Refresh)
+- React Fast Refresh preserves component state when you edit a page’s JSX or its existing `meta` export without changing its Hooks.
 - Auto-loads `.env` and `.env.local`
 - Browser error overlay
 - Default port `3000`, falls back to next free port if taken
