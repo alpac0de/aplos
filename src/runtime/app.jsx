@@ -1,4 +1,4 @@
-import React, { createElement, useMemo } from 'react';
+import React, { createElement } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter, useRoutes } from 'react-router-dom';
 
@@ -16,15 +16,9 @@ function AppRoutes({ routes }) {
     return useRoutes(routes);
 }
 
-function App() {
-    const ErrorComponent = CustomError || DefaultErrorPage;
-    const routes = useMemo(() => [
-        ...toRouteObjects(routeTree),
-        { path: '*', element: createElement(NoMatch) },
-    ], []);
-
+function App({ routes, errorComponent }) {
     return (
-        <ErrorBoundary errorComponent={ErrorComponent}>
+        <ErrorBoundary errorComponent={errorComponent}>
             <BrowserRouter>
                 <MiddlewareGate>
                     {/* Before the routes: its effect runs first, so a page's own
@@ -40,11 +34,16 @@ function App() {
 const container = document.getElementById('root');
 
 function appElement() {
+    const routes = [
+        ...toRouteObjects(routeTree),
+        { path: '*', element: createElement(NoMatch) },
+    ];
+    const app = <App routes={routes} errorComponent={CustomError || DefaultErrorPage} />;
     if (reactStrictMode) {
         const { StrictMode } = React;
-        return <StrictMode><App /></StrictMode>;
+        return <StrictMode>{app}</StrictMode>;
     }
-    return <App />;
+    return app;
 }
 
 // A `use static` build pre-renders the page HTML into `#root`. When that markup
@@ -80,7 +79,15 @@ function render() {
 render();
 
 if (module.hot) {
-    // Accept updates here so React Refresh commits them without a full reload.
+    // A page exporting meta alongside its component propagates through both
+    // generated modules. Keep App mounted and reconcile the updated component
+    // families before rendering the new route elements and metadata.
+    module.hot.accept(['@aplos_routes', '@aplos_pages'], () => {
+        // Load synchronously inside the HMR branch so production omits the runtime.
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        require('react-refresh/runtime').performReactRefresh();
+        root.render(appElement());
+    });
     module.hot.accept();
     module.hot.dispose((data) => {
         data.root = root;
