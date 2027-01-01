@@ -47,7 +47,6 @@
     "@rspack/cli": "~2.4.0",
     "@rspack/core": "~2.4.0",
     "@rspack/dev-server": "~2.2.5",
-    "@rspack/plugin-html": "^0.5.8",
     "@rspack/plugin-react-refresh": "^2.0.4",
     "autoprefixer": "^10.7.1",
     "cli-table3": "^0.6.5",
