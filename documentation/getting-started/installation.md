@@ -4,7 +4,7 @@ The fastest way to start a new Aplos project is the scaffolding command.
 
 ## Prerequisites
 
-- **Bun** ≥ 1.0 (recommended) or **Node.js** ≥ 18
+- **Bun** ≥ 1.0 (recommended) or **Node.js** 22.12+, 24 or 26+
 - A terminal
 
 ## Scaffold a new project
