@@ -14,6 +14,7 @@ commit hash otherwise. Full release notes live on the
 ### Changed
 
 - New projects scaffold on TypeScript 7
+- `aplosjs` and `create-aplos` declare the Node.js versions they support in `engines`: 22.12 or later, 24, and 26 or later
 - Upgrade postcss-nested to 9, which is ESM only: a project's `postcss.config.cjs` loading it with `require('postcss-nested')` must now use `require('postcss-nested').default`
 
 ## [0.18.0] - 2027-01-01
