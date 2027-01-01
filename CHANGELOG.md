@@ -11,21 +11,24 @@ commit hash otherwise. Full release notes live on the
 
 ## [Unreleased]
 
+## [0.18.0] - 2027-01-01
+
 ### Added
 
-- The head follows client-side navigation: each route's `meta` is merged over the configured head, as the SSG does at build time, and a page served by the SPA shell gets its `meta` too
+- #57 The head follows client-side navigation: each route's `meta` is merged over the configured head, as the SSG does at build time, and a page served by the SPA shell gets its `meta` too
 
 ### Changed
 
-- Upgrade Rspack to 2.4, dotenv to 18, glob to 15 and commander to 15, which needs Node.js 22.12 or later
-- `@rspack/plugin-html`, which Aplos did not use, is no longer installed with `aplosjs`
+- #64 Upgrade Rspack to 2.4, dotenv to 18, glob to 15 and commander to 15, which needs Node.js 22.12 or later
+- #64 `@rspack/plugin-html`, which Aplos did not use, is no longer installed with `aplosjs`
 
 ### Fixed
 
-- Fix the client duplicating every configured head tag on load, and replacing a pre-rendered page's title with `defaultTitle`
-- Fix an inline `head.script` (`innerHTML`) being written out as an attribute instead of the script's body
-- Fix a pre-rendered page writing a head tag twice when its `meta` repeats one from the configured head
-- Fix a `meta` entry using `httpEquiv` being written as an `httpEquiv` attribute, which browsers do not read as `http-equiv`; a page's one now replaces the configured one
+- #57 Fix the client duplicating every configured head tag on load, and replacing a pre-rendered page's title with `defaultTitle`
+- #57 Fix an inline `head.script` (`innerHTML`) being written out as an attribute instead of the script's body
+- #57 Fix a pre-rendered page writing a head tag twice when its `meta` repeats one from the configured head
+- #57 Fix a `meta` entry using `httpEquiv` being written as an `httpEquiv` attribute, which browsers do not read as `http-equiv`; a page's one now replaces the configured one
+- #63 Fix Fast Refresh resetting a page's state when the page exports `meta`
 
 ## [0.17.0] - 2026-10-09
 
@@ -299,7 +302,8 @@ First usable version: a minimalist React framework with file-based routing, buil
 - #1 Migrate to Rspack
 - 3289400 Switch to `bun.lock`
 
-[Unreleased]: https://github.com/alpac0de/aplos/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/alpac0de/aplos/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/alpac0de/aplos/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/alpac0de/aplos/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/alpac0de/aplos/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/alpac0de/aplos/compare/v0.14.0...v0.15.0
