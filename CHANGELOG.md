@@ -17,7 +17,8 @@ commit hash otherwise. Full release notes live on the
 
 ### Changed
 
-- Upgrade Rspack to 2.3.5, dotenv to 18 and glob to 14
+- Upgrade Rspack to 2.4, dotenv to 18, glob to 15 and commander to 15, which needs Node.js 22.12 or later
+- `@rspack/plugin-html`, which Aplos did not use, is no longer installed with `aplosjs`
 
 ### Fixed
 
